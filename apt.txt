@@ -6,4 +6,3 @@ ffmpeg
 emacs
 vim
 cmake
-mpich=3.0.4
