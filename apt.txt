@@ -1,0 +1,10 @@
+build-essential
+gcc
+gfortran
+openmpi-bin
+libopenmpi-dev
+imagemagick
+ffmpeg
+emacs
+vim
+cmake
