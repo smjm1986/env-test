@@ -1,8 +1,5 @@
 build-essential
 gcc
 gfortran
-imagemagick
-ffmpeg
-emacs
 vim
 cmake
