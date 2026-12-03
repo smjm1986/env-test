@@ -1,0 +1,47 @@
+FROM ubuntu:16.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    NB_USER=jovyan \
+    NB_UID=1000 \
+    HOME=/home/jovyan \
+    CONDA_DIR=/opt/conda
+
+# 1. 创建 BinderHub 必需的 jovyan 用户
+RUN useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
+
+# 2. 安装系统原生 GCC/GFortran 5.4.0 及编译工具
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    wget \
+    build-essential \
+    gfortran \
+    && rm -rf /var/lib/apt/lists/*
+
+# 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
+RUN cd /tmp \
+    && wget -q https://www.mpich.org/static/downloads/3.0.4/mpich-3.0.4.tar.gz \
+    && tar -xzf mpich-3.0.4.tar.gz \
+    && cd mpich-3.0.4 \
+    && ./configure --prefix=/usr/local --enable-shared \
+    && make -j$(nproc) \
+    && make install \
+    && ldconfig \
+    && rm -rf /tmp/mpich-3.0.4*
+
+# 4. 安装独立的 Miniconda（Python 3.9）专门运行 JupyterHub 和 JupyterLab
+RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh \
+    && bash /tmp/miniconda.sh -b -p ${CONDA_DIR} \
+    && rm -f /tmp/miniconda.sh \
+    && ${CONDA_DIR}/bin/pip install --no-cache-dir notebook jupyterlab jupyterhub \
+    && chown -R ${NB_USER}:users ${CONDA_DIR}
+
+ENV PATH=${CONDA_DIR}/bin:/usr/local/bin:$PATH
+
+# 5. 拷贝仓库文件并切换至普通用户运行
+COPY . ${HOME}
+RUN chown -R ${NB_USER}:users ${HOME}
+
+USER ${NB_USER}
+WORKDIR ${HOME}
+
+CMD ["jupyter", "notebook", "--ip=0.0.0.0"]
