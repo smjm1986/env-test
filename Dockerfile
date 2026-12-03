@@ -29,7 +29,7 @@ RUN cd /tmp \
     && rm -rf /tmp/mpich-3.0.4*
 
 # 4. 安装独立的 Miniconda（Python 3.9）专门运行 JupyterHub 和 JupyterLab
-RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh \
+RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-py39_4.9.2-Linux-x86_64.sh -O /tmp/miniconda.sh \
     && bash /tmp/miniconda.sh -b -p ${CONDA_DIR} \
     && rm -f /tmp/miniconda.sh \
     && ${CONDA_DIR}/bin/pip install --no-cache-dir notebook jupyterlab jupyterhub \
