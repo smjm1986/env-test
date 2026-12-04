@@ -13,6 +13,7 @@ RUN useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     wget \
+    file \
     apt-utils \
     build-essential \
     gfortran \
