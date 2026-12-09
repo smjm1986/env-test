@@ -10,7 +10,6 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 
 # 2. 安装系统原生 GCC/GFortran 5.4.0 及编译工具
-RUN add-apt-repository universe
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     wget \
@@ -22,20 +21,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     vim \
     cmake \
-    mpich \
-    libmpich-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
-#RUN cd /tmp \
-#    && wget -q https://www.mpich.org/static/downloads/3.0.4/mpich-3.0.4.tar.gz \
-#    && tar -xzf mpich-3.0.4.tar.gz \
-#    && cd mpich-3.0.4 \
-#    && ./configure --prefix=/usr/local --enable-shared \
-#    && make -j$(nproc) \
-#    && make install \
-#    && ldconfig \
-#    && rm -rf /tmp/mpich-3.0.4*
+RUN cd /tmp \
+    && wget -q https://www.mpich.org/static/downloads/3.0.4/mpich-3.0.4.tar.gz \
+    && tar -xzf mpich-3.0.4.tar.gz \
+    && cd mpich-3.0.4 \
+    && ./configure --prefix=/usr/local --enable-shared \
+    && make -j$(nproc) \
+    && make install \
+    && ldconfig \
+    && rm -rf /tmp/mpich-3.0.4*
 
 # 4. 安装独立的 Miniconda（Python 3.9）专门运行 JupyterHub 和 JupyterLab
 RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-py39_4.9.2-Linux-x86_64.sh -O /tmp/miniconda.sh \
