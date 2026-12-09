@@ -10,6 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 
 # 2. 安装系统原生 GCC/GFortran 5.4.0 及编译工具
+RUN add-apt-repository universe
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     wget \
@@ -17,10 +18,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     apt-utils \
     build-essential \
     gfortran \
+    g++ \
     gcc \
     vim \
     cmake \
     mpich \
+    libmpich-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
