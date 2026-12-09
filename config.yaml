@@ -1,1 +1,20 @@
-
+jupyterhub:
+  proxy:
+    secretToken: "<你之前的32位密钥>"
+    service:
+      type: NodePort
+      nodePorts:
+        http: 30080
+  singleuser:
+    startTimeout: 600
+    # 关键配置：最低 2 核 4G，最高 4 核 8G
+    cpu:
+      guarantee: 2
+      limit: 4
+    memory:
+      guarantee: 4G
+      limit: 8G
+  cull:
+    enabled: true
+    timeout: 1800
+    every: 300
