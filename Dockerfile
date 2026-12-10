@@ -48,6 +48,8 @@ ENV SHELL=/bin/bash
 COPY . ${HOME}
 RUN chown -R ${NB_USER}:users ${HOME}
 
+RUN mkdir -p /home/jovyan/shared && chown -R ${NB_USER}:users /home/jovyan/shared
+
 USER ${NB_USER}
 WORKDIR ${HOME}
 
