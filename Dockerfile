@@ -42,7 +42,7 @@ RUN cd /tmp \
     && rm -rf /tmp/mpich-3.0.4*
 
 RUN cd /tmp \
-    && wget -q "https://paraview.org" -O paraview.tar.gz \
+    && wget -q "https://www.paraview.org/paraview-downloads/download.php?submit=Download&version=v5.12&type=binary&os=Linux&downloadFile=ParaView-5.12.1-osmesa-MPI-Linux-Python3.10-x86_64.tar.gz" -O paraview.tar.gz \
     && mkdir -p ${PARAVIEW_DIR} \
     && tar -xzf paraview.tar.gz -C ${PARAVIEW_DIR} --strip-components=1 \
     && rm -f /tmp/paraview.tar.gz    
