@@ -21,6 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     vim \
     cmake \
+    paraview \
+    python-paraview \
     && rm -rf /var/lib/apt/lists/*
 
 # 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
@@ -34,14 +36,22 @@ RUN cd /tmp \
     && ldconfig \
     && rm -rf /tmp/mpich-3.0.4*
 
+RUN cd /tmp \
+    && wget -q "https://paraview.org" -O paraview.tar.gz \
+    && mkdir -p ${PARAVIEW_DIR} \
+    && tar -xzf paraview.tar.gz -C ${PARAVIEW_DIR} --strip-components=1 \
+    && rm -f /tmp/paraview.tar.gz    
+
 # 4. 安装独立的 Miniconda（Python 3.9）专门运行 JupyterHub 和 JupyterLab
 RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-py39_4.9.2-Linux-x86_64.sh -O /tmp/miniconda.sh \
     && bash /tmp/miniconda.sh -b -p ${CONDA_DIR} \
     && rm -f /tmp/miniconda.sh \
-    && ${CONDA_DIR}/bin/pip install --no-cache-dir notebook jupyterlab jupyterhub \
+    && ${CONDA_DIR}/bin/pip install --no-cache-dir notebook jupyterlab jupyterhub jupyter-server-proxy trame trame-vtk trame-vuetify ipywidgets \
     && chown -R ${NB_USER}:users ${CONDA_DIR}
 
-ENV PATH=${CONDA_DIR}/bin:/usr/local/bin:$PATH
+ENV PATH=${CONDA_DIR}/bin:${PARAVIEW_DIR}/bin:/usr/local/bin:$PATH
+ENV PYTHONPATH=${PARAVIEW_DIR}/lib/python3.10/site-packages
+ENV LD_LIBRARY_PATH=${PARAVIEW_DIR}/lib:/usr/local/lib:$LD_LIBRARY_PATH
 ENV SHELL=/bin/bash
 
 # 5. 拷贝仓库文件并切换至普通用户运行
