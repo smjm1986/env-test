@@ -62,7 +62,8 @@ ENV SHELL=/bin/bash
 # 5. 拷贝仓库文件并切换至普通用户运行
 COPY . ${HOME}
 RUN chown -R ${NB_USER}:users ${HOME}
-RUN echo "${PARAVIEW_DIR}/lib/python3.10/site-packages" > ${CONDA_DIR}/lib/python3.10/site-packages/paraview.pth
+RUN SITE_PKGS=$(${CONDA_DIR}/bin/python -c "import site; print(site.getsitepackages()[0])") \
+    && echo "${PARAVIEW_DIR}/lib/python3.10/site-packages" > "${SITE_PKGS}/paraview.pth"
 
 RUN mkdir -p /home/jovyan/shared && chown -R ${NB_USER}:users /home/jovyan/shared
 
