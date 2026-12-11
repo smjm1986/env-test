@@ -22,6 +22,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     vim \
     cmake \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*
 
 # 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
