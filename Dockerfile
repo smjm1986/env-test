@@ -4,7 +4,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     NB_USER=jovyan \
     NB_UID=1000 \
     HOME=/home/jovyan \
-    CONDA_DIR=/opt/conda
+    CONDA_DIR=/opt/conda \
+    PARAVIEW_DIR=/opt/paraview-5.12
 
 # 1. 创建 BinderHub 必需的 jovyan 用户
 RUN useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
