@@ -21,8 +21,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     vim \
     cmake \
-    paraview \
-    python-paraview \
     && rm -rf /var/lib/apt/lists/*
 
 # 3. 源码编译安装精确的 MPICH 3.0.4（原生使用系统默认的 gfortran 5.4.0）
