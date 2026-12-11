@@ -55,7 +55,7 @@ RUN wget -q https://repo.anaconda.com/miniconda/Miniconda3-py39_4.9.2-Linux-x86_
     && chown -R ${NB_USER}:users ${CONDA_DIR}
 
 ENV PATH=${CONDA_DIR}/bin:${PARAVIEW_DIR}/bin:/usr/local/bin:$PATH
-ENV PYTHONPATH=${PARAVIEW_DIR}/lib/python3.10/site-packages
+#ENV PYTHONPATH=${PARAVIEW_DIR}/lib/python3.10/site-packages
 ENV LD_LIBRARY_PATH=${PARAVIEW_DIR}/lib:/usr/local/lib:$LD_LIBRARY_PATH
 ENV SHELL=/bin/bash
 
